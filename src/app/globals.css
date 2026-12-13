@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+@theme inline {
+  --color-nitro: #e1e80a;
+  --color-nitro-deep: #b9bf00;
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-exo2), var(--font-outfit), sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #000;
+  --fg: #fff;
+  --accent: #e1e80a;
+  --spot-inner: #1d1d1d;
+  --spot-mid: #0c0c0c;
+  --can-shadow: rgb(0 0 0 / 0.55);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f3ec;
+  --fg: #0b0b0b;
+  --accent: #0b0b0b;
+  --spot-inner: #fff;
+  --spot-mid: #f6f6f0;
+  --can-shadow: rgb(0 0 0 / 0.35);
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  overflow-x: clip;
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+
+::selection {
+  background: var(--color-nitro);
+  color: #000;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.spotlight {
+  background: radial-gradient(
+    ellipse 70% 60% at 50% 52%,
+    var(--spot-inner) 0%,
+    var(--spot-mid) 48%,
+    var(--bg) 82%
+  );
+}
+
+.can {
+  --can-mask: url("/images/can.png") center / 100% 100% no-repeat;
+  --body-mask: linear-gradient(
+    to bottom,
+    transparent 0 1.9%,
+    #000 2.5% 97.1%,
+    transparent 97.7%
+  );
+  position: relative;
+  aspect-ratio: 440 / 1160;
+  container-type: size;
+  isolation: isolate;
+}
+
+.can > span {
+  position: absolute;
+  inset: 0;
+}
+
+.can__base,
+.can__wet,
+.can__drops {
+  background: url("/images/can.png") center / 100% 100% no-repeat;
+}
+
+.can__label,
+.can__shade,
+.can__wet,
+.can__drops {
+  -webkit-mask: var(--can-mask), var(--body-mask);
+  mask: var(--can-mask), var(--body-mask);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.can__label {
+  background-color: #000;
+  background-image: url("/images/label.jpg");
+  background-repeat: repeat-x;
+  background-size: auto 88cqh;
+  background-position: calc(
+      -5.62cqh - (var(--spin, 0) + var(--rock, 0)) * 147.53cqh
+    )
+    4.5cqh;
+  filter: hue-rotate(var(--hue, 0deg)) saturate(var(--saturate, 1));
+  transition: background-position 2.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.can--live .can__label {
+  transition: none;
+}
+
+.can__shade {
+  background: linear-gradient(
+    90deg,
+    rgb(0 0 0 / 0.85) 0%,
+    rgb(0 0 0 / 0.25) 14%,
+    rgb(255 255 255 / 0.07) 34%,
+    rgb(0 0 0 / 0) 55%,
+    rgb(0 0 0 / 0.3) 84%,
+    rgb(0 0 0 / 0.88) 100%
+  );
+}
+
+.can__wet {
+  filter: grayscale(1) brightness(1.55) contrast(1.6);
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+}
+
+.can__drops {
+  filter: grayscale(1) brightness(0.52) contrast(9);
+  mix-blend-mode: screen;
+  opacity: 0.6;
+}
+
+@media (hover: hover) {
+  .can-card:hover .can__label,
+  .can-card:focus-visible .can__label {
+    --spin: 0.328;
+  }
+}
+
+.travelling-can {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 20;
+  visibility: hidden;
+  pointer-events: none;
+  will-change: transform;
+  filter: drop-shadow(0 1rem 1.75rem var(--can-shadow));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .can__label {
+    transition: none;
+  }
+}
